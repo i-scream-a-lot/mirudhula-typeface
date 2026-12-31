@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+glyphs_pbm/
+.DS_Store
+src/threshold_compare.png
+src/slice_debug.png
