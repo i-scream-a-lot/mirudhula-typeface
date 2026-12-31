@@ -4,6 +4,10 @@ An all-caps **Madhubani (Mithila) figurative display typeface** (`v0.201`) set i
 
 **44 custom glyphs included:** 26 base letters (`A`–`Z`), **10 stylistic alternates** (`E, T, A, O, I, N, S, H, R, D`), and **8 interlocking double-letter ligatures** (`LL, MM, FF, SS, EE, OO, TT, PP`).
 
+### [Launch the Live Sharp SVG & Font Studio →](https://i-scream-a-lot.github.io/darbar-madhubani-typeface/)
+
+Type any word or name online, toggle **Sharp SVG** vs **Web Font (WOFF2)**, switch **Alternates (`ss01`)** and **Double Ligatures (`liga`)**, pick from 5 darbar palettes, and export **SVG**, **PNG**, or **transparent PNG** stickers directly from your browser.
+
 ![Darbar Madhubani v0.200 in antique gold on charcoal (OTF)](dist/proof_otf_charcoal_gold.png)
 
 ## Downloads (`v0.201`)
