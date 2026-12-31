@@ -152,10 +152,10 @@ def make_name_table(family, style, ps_name, desc):
     return {
         "familyName": family,
         "styleName": style,
-        "uniqueFontIdentifier": f"0.200;DRBR;{ps_name}",
+        "uniqueFontIdentifier": f"0.201;DRBR;{ps_name}",
         "fullName": f"{family} {style}",
         "psName": ps_name,
-        "version": "Version 0.200",
+        "version": "Version 0.201",
         "designer": "Darbar Madhubani Typeface Project",
         "description": desc,
         "licenseDescription": "Draft v0.200 — license selection pending before final public release.",
@@ -211,6 +211,8 @@ def compile_family(glyphs, family, ps_name, desc, swap_alts=False):
         usWinDescent=abs(DESCENDER),
         sxHeight=CAP_HEIGHT,
         sCapHeight=CAP_HEIGHT,
+        fsSelection=0x0040,  # REGULAR
+        fsType=0,            # Installable embedding
     )
     fb.setupPost()
     addOpenTypeFeaturesFromString(fb.font, fea)
@@ -256,6 +258,8 @@ def compile_family(glyphs, family, ps_name, desc, swap_alts=False):
         usWinDescent=abs(DESCENDER),
         sxHeight=CAP_HEIGHT,
         sCapHeight=CAP_HEIGHT,
+        fsSelection=0x0040,  # REGULAR
+        fsType=0,            # Installable embedding
     )
     fb2.setupPost()
     addOpenTypeFeaturesFromString(fb2.font, fea)

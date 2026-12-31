@@ -15,7 +15,7 @@ html = f"""<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Darbar Madhubani v0.200 — Interactive Font Tester</title>
+  <title>Darbar Madhubani v0.201 — Interactive Font Tester</title>
   <style>
     @font-face {{
       font-family: "Darbar Madhubani";
@@ -49,6 +49,8 @@ html = f"""<!doctype html>
       color: var(--fg);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      font-synthesis: none;
+      text-rendering: geometricPrecision;
       transition: background 0.2s, color 0.2s;
     }}
 
@@ -60,6 +62,7 @@ html = f"""<!doctype html>
 
     h1 {{ font-size: 20px; font-weight: 650; margin: 0 0 6px; }}
     .sub {{ margin: 0 0 18px; font-size: 13px; opacity: 0.78; }}
+    .tip {{ margin: 10px 0 0; font-size: 12px; opacity: 0.72; }}
 
     .controls {{
       display: flex;
@@ -172,8 +175,8 @@ html = f"""<!doctype html>
 </head>
 <body>
   <div class="wrap">
-    <h1>Darbar Madhubani (v0.200)</h1>
-    <p class="sub">Self-contained tester (works offline via double-click, no server required). 44 custom glyphs: 26 base letters (<code>A–Z</code>), 10 stylistic alternates (<code>ss01</code>/<code>salt</code>), and 8 double-letter ligatures (<code>liga</code>/<code>dlig</code>). Click any card to append it.</p>
+    <h1>Darbar Madhubani (v0.201)</h1>
+    <p class="sub">Self-contained tester (works offline via double-click, no server required). 44 custom glyphs with equalized interior cutout lines for crisp browser rendering: 26 base letters (<code>A–Z</code>), 10 stylistic alternates (<code>ss01</code>/<code>salt</code>), and 8 double-letter ligatures (<code>liga</code>/<code>dlig</code>). Click any card to append it.</p>
 
     <div class="controls">
       <label>Size <input id="size" type="range" min="64" max="280" value="185"> <span id="sizeVal">185px</span></label>
@@ -188,6 +191,7 @@ html = f"""<!doctype html>
     </div>
 
     <div id="live" class="specimen-box" contenteditable="true" spellcheck="false">DARBAR MOON</div>
+    <p class="tip">Tip: On macOS/Chrome, very fine cutout lines look sharpest on <strong>Parchment</strong> (dark-on-light) or at larger display sizes (200px+); bright-on-dark themes at medium browser sizes apply GPU stem-darkening. Desktop design apps (Figma, Illustrator, Photoshop) render all vector lines cleanly at every size.</p>
 
     <div class="section-title">10 Stylistic Alternates (ss01 / Alt Edition) — E T A O I N S H R D</div>
     <div id="altGrid" class="grid"></div>

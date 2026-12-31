@@ -1,28 +1,28 @@
 # Darbar Madhubani
 
-An all-caps **Madhubani (Mithila) figurative display typeface** (`v0.200`) set in a **mid-18th century (1750s) classical Indian *darbar*** (royal court). Every letter is formed directly out of royal figures, dancers, musicians, court animals, weapons, scrolls, and regional *pagadis*/crowns—drawing from **Rajput**, **Peshwa / Maratha**, **Chola**, **Vijayanagara / Mysore**, **North-East (Ahom, Manipuri, Naga)**, and **Punjabi / Sikh** royal traditions.
+An all-caps **Madhubani (Mithila) figurative display typeface** (`v0.201`) set in a **mid-18th century (1750s) classical Indian *darbar*** (royal court). Every letter is formed directly out of royal figures, dancers, musicians, court animals, weapons, scrolls, and regional *pagadis*/crowns—drawing from **Rajput**, **Peshwa / Maratha**, **Chola**, **Vijayanagara / Mysore**, **North-East (Ahom, Manipuri, Naga)**, and **Punjabi / Sikh** royal traditions.
 
 **44 custom glyphs included:** 26 base letters (`A`–`Z`), **10 stylistic alternates** (`E, T, A, O, I, N, S, H, R, D`), and **8 interlocking double-letter ligatures** (`LL, MM, FF, SS, EE, OO, TT, PP`).
 
 ![Darbar Madhubani v0.200 in antique gold on charcoal (OTF)](dist/proof_otf_charcoal_gold.png)
 
-## Downloads (`v0.200`)
+## Downloads (`v0.201`)
 
 ### 1. Standard Edition — `Darbar Madhubani` *(Base `A–Z` + OpenType `ss01`/`salt` Alternates + `liga`/`dlig` Ligatures)*
 
 | Format | File | Size |
 | :--- | :--- | :---: |
-| **OpenType CFF (`.otf`)** | [`dist/DarbarMadhubani-Regular.otf`](dist/DarbarMadhubani-Regular.otf) | ~1.18 MB |
-| **TrueType (`.ttf`)** | [`dist/DarbarMadhubani-Regular.ttf`](dist/DarbarMadhubani-Regular.ttf) | ~1.11 MB |
-| **Web Font (`.woff2`)** | [`dist/DarbarMadhubani-Regular.woff2`](dist/DarbarMadhubani-Regular.woff2) | ~418 KB |
+| **OpenType CFF (`.otf`)** | [`dist/DarbarMadhubani-Regular.otf`](dist/DarbarMadhubani-Regular.otf) | ~1.03 MB |
+| **TrueType (`.ttf`)** | [`dist/DarbarMadhubani-Regular.ttf`](dist/DarbarMadhubani-Regular.ttf) | ~980 KB |
+| **Web Font (`.woff2`)** | [`dist/DarbarMadhubani-Regular.woff2`](dist/DarbarMadhubani-Regular.woff2) | ~375 KB |
 
 ### 2. Alternates-Default Edition — `Darbar Madhubani Alt` *(For apps without OpenType toggles — Canva, Word, Google Docs, Keynote)*
 
 | Format | File | Size |
 | :--- | :--- | :---: |
-| **OpenType CFF (`.otf`)** | [`dist/DarbarMadhubaniAlt-Regular.otf`](dist/DarbarMadhubaniAlt-Regular.otf) | ~1.18 MB |
-| **TrueType (`.ttf`)** | [`dist/DarbarMadhubaniAlt-Regular.ttf`](dist/DarbarMadhubaniAlt-Regular.ttf) | ~1.11 MB |
-| **Web Font (`.woff2`)** | [`dist/DarbarMadhubaniAlt-Regular.woff2`](dist/DarbarMadhubaniAlt-Regular.woff2) | ~418 KB |
+| **OpenType CFF (`.otf`)** | [`dist/DarbarMadhubaniAlt-Regular.otf`](dist/DarbarMadhubaniAlt-Regular.otf) | ~1.03 MB |
+| **TrueType (`.ttf`)** | [`dist/DarbarMadhubaniAlt-Regular.ttf`](dist/DarbarMadhubaniAlt-Regular.ttf) | ~980 KB |
+| **Web Font (`.woff2`)** | [`dist/DarbarMadhubaniAlt-Regular.woff2`](dist/DarbarMadhubaniAlt-Regular.woff2) | ~375 KB |
 
 > Install **both** fonts so you can freely mix and match base and alternate glyphs even in apps that don't expose OpenType switches.
 
