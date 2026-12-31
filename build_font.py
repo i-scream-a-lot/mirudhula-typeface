@@ -1,5 +1,5 @@
 """Compile all 44 SVG glyphs (26 base + 10 alternates + 8 double-letter ligatures)
-into Darbar Madhubani v0.200 (TTF, OTF, WOFF2) — both Regular and Alt editions —
+into Mirudhula v0.300 (TTF, OTF, WOFF2) — both Regular and Alt editions —
 with real OpenType GSUB tables (salt, ss01, liga, dlig).
 """
 import xml.etree.ElementTree as ET
@@ -152,13 +152,13 @@ def make_name_table(family, style, ps_name, desc):
     return {
         "familyName": family,
         "styleName": style,
-        "uniqueFontIdentifier": f"0.201;DRBR;{ps_name}",
+        "uniqueFontIdentifier": f"0.300;MRDL;{ps_name}",
         "fullName": f"{family} {style}",
         "psName": ps_name,
-        "version": "Version 0.201",
-        "designer": "Darbar Madhubani Typeface Project",
+        "version": "Version 0.300",
+        "designer": "Mirudhula Typeface Project",
         "description": desc,
-        "licenseDescription": "Draft v0.200 — license selection pending before final public release.",
+        "licenseDescription": "Draft v0.300 — license selection pending before final public release.",
     }
 
 
@@ -275,25 +275,21 @@ def compile_family(glyphs, family, ps_name, desc, swap_alts=False):
 
 
 def main():
-    # Clean superseded v0.1 Draft binaries so dist/ stays tidy
-    for old in DIST.glob("DarbarMadhubaniDraft-*"):
-        old.unlink()
-
     print("Normalizing 44 SVG glyphs...")
     glyphs = prepare_all_glyphs()
 
     compile_family(
         glyphs,
-        family="Darbar Madhubani",
-        ps_name="DarbarMadhubani-Regular",
-        desc="Madhubani-style display typeface (1750s classical Indian darbar) with 10 stylistic alternates (ss01/salt) and 8 double-letter ligatures (liga/dlig).",
+        family="Mirudhula",
+        ps_name="Mirudhula-Regular",
+        desc="Mirudhula — a Madhubani-style display typeface inspired by a mid-18th century (1750s) classical Indian royal court, with 10 stylistic alternates (ss01/salt) and 8 double-letter ligatures (liga/dlig).",
         swap_alts=False,
     )
     compile_family(
         glyphs,
-        family="Darbar Madhubani Alt",
-        ps_name="DarbarMadhubaniAlt-Regular",
-        desc="Alternate-default edition of Darbar Madhubani where E, T, A, O, I, N, S, H, R, D default to their alternate court figures (ss01 restores original v11 letters).",
+        family="Mirudhula Alt",
+        ps_name="MirudhulaAlt-Regular",
+        desc="Alternate-default edition of Mirudhula where E, T, A, O, I, N, S, H, R, D default to their alternate royal court figures (ss01 restores the original A-Z forms).",
         swap_alts=True,
     )
 

@@ -1,8 +1,8 @@
-# Mid-18th Century Indian Darbar — Madhubani Display Typeface Blueprint
+# Mirudhula — Madhubani Display Typeface Blueprint
 
-![Mid-18th Century Indian Darbar A–Z Specimen Sheet (Final v11)](../src/specimen_v11.jpg)
+![Mirudhula A–Z Specimen Sheet (Final v11)](../src/specimen_v11.jpg)
 
-A single-weight, all-caps **Madhubani (Mithila) figurative display typeface** set in a **1750s classical Indian *darbar* (royal court)**—translating pan-Indian royal heritages, courtly attire, musicians, attendants, and ceremonial props into readable Latin capitals.
+**Mirudhula** is a single-weight, all-caps **Madhubani (Mithila) figurative display typeface** inspired by a **mid-18th century (1750s) classical Indian royal court**—translating pan-Indian royal heritages, courtly attire, musicians, attendants, and ceremonial props into readable Latin capitals.
 
 ---
 
@@ -34,7 +34,7 @@ A single-weight, all-caps **Madhubani (Mithila) figurative display typeface** se
 
 ## 3. Complete A–Z Character & Geometry Map
 
-| Letter | Heritage | Darbar Character & Prop | Structural Stroke Blueprint |
+| Letter | Heritage | Royal Court Character & Prop | Structural Stroke Blueprint |
 | :---: | :--- | :--- | :--- |
 | **A** | Rajput | Two *chauri* (fly-whisk) attendants in flared *ghaghras* raising crossed *morchhal* fans | Both lean inward to touch apex; flared skirts form feet; hanging brass *dhoopdani* incense burner makes crossbar |
 | **B** | Peshwa / Maratha | *Sardar* in *pagadi* turban holding a round *dhal* shield | Standing body = left stem; two curved *talwar* scabbards/banners loop top & bottom behind the shield |
@@ -90,11 +90,11 @@ A single-weight, all-caps **Madhubani (Mithila) figurative display typeface** se
 
 ## 6. Top-10 Alternate Single Letters (`E`, `T`, `A`, `O`, `I`, `N`, `S`, `H`, `R`, `D`)
 
-![Darbar Madhubani Top-10 Alternate Letters](../src/alternates_top10.jpg)
+![Mirudhula Top-10 Alternate Letters](../src/alternates_top10.jpg)
 
-![Darbar Madhubani Refined T, A, R Alternates](../src/alternates_tar_fixed.jpg)
+![Mirudhula Refined T, A, R Alternates](../src/alternates_tar_fixed.jpg)
 
-| Letter | Heritage | Alternate Darbar Concept |
+| Letter | Heritage | Alternate Court Concept |
 | :---: | :--- | :--- |
 | **E** | Peshwa / Maratha | *Mashalchi* torch-bearer raising oil torch, triple-lamp tray & trailing sash |
 | **T** | Rajput | **Refined (`alternates_tar_fixed.jpg`):** Narrow centered courtier with flat horizontal turban-tail left & rolled *farman* scroll right (zero background block) |
@@ -111,9 +111,9 @@ A single-weight, all-caps **Madhubani (Mithila) figurative display typeface** se
 
 ## 7. Double-Letter Ligatures (`LL`, `MM`, `FF`, `SS`, `EE`, `OO`, `TT`, `PP`)
 
-![Darbar Madhubani Double-Letter Ligatures](../src/ligatures_double.jpg)
+![Mirudhula Double-Letter Ligatures](../src/ligatures_double.jpg)
 
-![Darbar Madhubani Refined MM & OO Ligatures](../src/ligatures_mm_oo.jpg)
+![Mirudhula Refined MM & OO Ligatures](../src/ligatures_mm_oo.jpg)
 
 | Ligature | Heritage | Interlocking Scene |
 | :---: | :--- | :--- |
@@ -130,5 +130,5 @@ A single-weight, all-caps **Madhubani (Mithila) figurative display typeface** se
 
 ## 8. Planned Next-Pass Extensions (Deferred)
 * **OpenType Alternates:** Second variants for high-frequency letters (`A`, `R`, `D`, `N`, `S`) featuring regional swaps (e.g., Rajput *R*, Mysore *R*).
-* **Discretionary Ligatures:** Scene-shifting word ligatures (e.g., `DARBAR`, `SHAHI`).
+* **Discretionary Ligatures:** Scene-shifting word ligatures (e.g., `MIRUDHULA`, `SHAHI`).
 * **Color Inversion:** Same vector geometry exported in light-on-dark palettes (gold/charcoal, vermilion/navy, ochre/terracotta).

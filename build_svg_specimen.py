@@ -85,23 +85,23 @@ for name in ALL_NAMES:
 glyph_json = json.dumps(glyph_data, separators=(",", ":"))
 print(f"  Glyph JSON size: {len(glyph_json):,} bytes")
 
-reg_b64 = base64.b64encode((DIST / "DarbarMadhubani-Regular.woff2").read_bytes()).decode("ascii")
-alt_b64 = base64.b64encode((DIST / "DarbarMadhubaniAlt-Regular.woff2").read_bytes()).decode("ascii")
+reg_b64 = base64.b64encode((DIST / "Mirudhula-Regular.woff2").read_bytes()).decode("ascii")
+alt_b64 = base64.b64encode((DIST / "MirudhulaAlt-Regular.woff2").read_bytes()).decode("ascii")
 
 html = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Darbar Madhubani v0.201 — Sharp SVG &amp; Font Tester</title>
+  <title>Mirudhula v0.300 — Sharp SVG &amp; Font Studio</title>
   <style>
     @font-face {{
-      font-family: "Darbar Madhubani";
+      font-family: "Mirudhula";
       src: url("data:font/woff2;base64,{reg_b64}") format("woff2");
       font-weight: 400; font-style: normal; font-display: block;
     }}
     @font-face {{
-      font-family: "Darbar Madhubani Alt";
+      font-family: "Mirudhula Alt";
       src: url("data:font/woff2;base64,{alt_b64}") format("woff2");
       font-weight: 400; font-style: normal; font-display: block;
     }}
@@ -205,7 +205,7 @@ html = f"""<!doctype html>
 
     #fontOutput {{
       display: none;
-      font-family: "Darbar Madhubani", serif;
+      font-family: "Mirudhula", serif;
       line-height: 1.2;
       word-break: break-word;
       text-rendering: geometricPrecision;
@@ -265,8 +265,8 @@ html = f"""<!doctype html>
 </head>
 <body>
   <div class="wrap">
-    <h1>Darbar Madhubani (v0.201) — Sharp SVG Vector Tester</h1>
-    <p class="sub">Default <strong>Sharp SVG Mode</strong> renders the exact traced vector paths directly (bypassing browser/macOS text stem-darkening), keeping every bead, eye, bridle, and feather crisp at any size. Click any card below to append it, or export a crisp <strong>SVG</strong> / <strong>High-Res PNG</strong> for Canva, WhatsApp stickers, Instagram, or print.</p>
+    <h1>Mirudhula (v0.300) — Sharp SVG Vector Studio</h1>
+    <p class="sub"><strong>Mirudhula</strong> is a Madhubani-style display typeface inspired by a mid-18th century (1750s) classical Indian royal court. Default <strong>Sharp SVG Mode</strong> renders the exact traced vector paths directly (bypassing browser/macOS text stem-darkening), keeping every bead, eye, bridle, and feather crisp at any size. Click any card below to append it, or export a crisp <strong>SVG</strong> / <strong>High-Res PNG</strong> for Canva, WhatsApp stickers, Instagram, or print.</p>
 
     <div class="controls">
       <button id="toggleMode" class="btn active" type="button">Renderer: Sharp SVG</button>
@@ -467,23 +467,23 @@ html = f"""<!doctype html>
     }}
 
     function slugName() {{
-      return (input.value || "darbar").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40) || "darbar";
+      return (input.value || "mirudhula").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40) || "mirudhula";
     }}
 
     document.getElementById("dlSvg").addEventListener("click", () => {{
       const trk = parseInt(trackSlider.value, 10);
-      const svg = buildWordSvg(input.value || "DARBAR", curFg, trk, false, curBg);
+      const svg = buildWordSvg(input.value || "MIRUDHULA", curFg, trk, false, curBg);
       const blob = new Blob([svg], {{ type: "image/svg+xml;charset=utf-8" }});
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `darbar-madhubani-${{slugName()}}.svg`;
+      a.download = `mirudhula-${{slugName()}}.svg`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     }});
 
     function exportPng(transparent) {{
       const trk = parseInt(trackSlider.value, 10);
-      const svg = buildWordSvg(input.value || "DARBAR", curFg, trk, transparent, curBg);
+      const svg = buildWordSvg(input.value || "MIRUDHULA", curFg, trk, transparent, curBg);
       const targetW = 2400;
       const scale = targetW / currentViewW;
       const cw = Math.round(currentViewW * scale);
@@ -505,7 +505,7 @@ html = f"""<!doctype html>
         canvas.toBlob(b => {{
           const a = document.createElement("a");
           a.href = URL.createObjectURL(b);
-          a.download = `darbar-madhubani-${{slugName()}}${{transparent ? "-transparent" : ""}}.png`;
+          a.download = `mirudhula-${{slugName()}}${{transparent ? "-transparent" : ""}}.png`;
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 1500);
         }}, "image/png");

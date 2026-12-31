@@ -1,133 +1,112 @@
-"""Render crisp v0.200 proof sheets directly from the compiled OTF/TTF fonts:
-1. proof_otf_charcoal_gold.png  — Regular edition + double ligature words
-2. proof_ttf_parchment.png      — Regular + Alt editions side-by-side
-3. proof_az_uniform.png         — Uniform-height A-Z master poster (fixing Row 3/5 height gap!)
-4. proof_alternates_ligatures.png — All 10 alternates + all 8 double-letter ligatures
-"""
+"""Render crisp v0.300 proof sheets directly from the compiled Mirudhula OTF/TTF fonts."""
 from pathlib import Path
+from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
-REG_OTF = DIST / "DarbarMadhubani-Regular.otf"
-REG_TTF = DIST / "DarbarMadhubani-Regular.ttf"
-ALT_OTF = DIST / "DarbarMadhubaniAlt-Regular.otf"
+REG_OTF = DIST / "Mirudhula-Regular.otf"
+REG_TTF = DIST / "Mirudhula-Regular.ttf"
+ALT_OTF = DIST / "MirudhulaAlt-Regular.otf"
+
+LIGS = {"LL": "L_L", "MM": "M_M", "FF": "F_F", "SS": "S_S", "EE": "E_E", "OO": "O_O", "TT": "T_T", "PP": "P_P"}
+PUA = {k: chr(0xE000 + i) for i, k in enumerate(LIGS)}
 
 
-def make_charcoal_gold():
-    W, H = 1920, 1280
-    img = Image.new("RGB", (W, H), (28, 28, 30))
+def shape_text(s: str) -> str:
+    for k, v in PUA.items():
+        s = s.replace(k, v)
+    return s
+
+
+def make_tmp_shaped(src: Path, dst: Path):
+    f = TTFont(str(src))
+    cmap = f["cmap"].getcmap(3, 1).cmap
+    for i, gn in enumerate(LIGS.values()):
+        cmap[0xE000 + i] = gn
+    f.save(str(dst))
+
+
+def main():
+    t_reg_otf = Path("/tmp/m_reg.otf")
+    t_reg_ttf = Path("/tmp/m_reg.ttf")
+    t_alt_otf = Path("/tmp/m_alt.otf")
+    make_tmp_shaped(REG_OTF, t_reg_otf)
+    make_tmp_shaped(REG_TTF, t_reg_ttf)
+    make_tmp_shaped(ALT_OTF, t_alt_otf)
+
+    # 1. Charcoal / Gold OTF proof
+    img = Image.new("RGB", (1920, 1280), (28, 28, 30))
     d = ImageDraw.Draw(img)
     gold = (206, 168, 88)
-    d.text((70, 55), "DARBAR", font=ImageFont.truetype(str(REG_OTF), 255), fill=gold)
-    d.text((70, 355), "MOON   BALL   OFF   PRESS", font=ImageFont.truetype(str(REG_OTF), 130), fill=gold)
-    d.text((70, 560), "DARBAR  SHAHI", font=ImageFont.truetype(str(ALT_OTF), 145), fill=gold)
-    d.text((70, 770), "ABCDEFGHIJKLM", font=ImageFont.truetype(str(REG_OTF), 108), fill=gold)
-    d.text((70, 920), "NOPQRSTUVWXYZ", font=ImageFont.truetype(str(REG_OTF), 108), fill=gold)
-    d.text((70, 1080), "LL  MM  FF  SS  EE  OO  TT  PP", font=ImageFont.truetype(str(REG_OTF), 86), fill=gold)
+    d.text((70, 55), "MIRUDHULA", font=ImageFont.truetype(str(t_reg_otf), 210), fill=gold)
+    d.text((70, 330), shape_text("MOON  BALL  OFF  PRESS"), font=ImageFont.truetype(str(t_reg_otf), 130), fill=gold)
+    d.text((70, 540), "MIRUDHULA  SHAHI", font=ImageFont.truetype(str(t_alt_otf), 132), fill=gold)
+    d.text((70, 760), "ABCDEFGHIJKLM", font=ImageFont.truetype(str(t_reg_otf), 108), fill=gold)
+    d.text((70, 915), "NOPQRSTUVWXYZ", font=ImageFont.truetype(str(t_reg_otf), 108), fill=gold)
+    d.text((70, 1080), shape_text("LL  MM  FF  SS  EE  OO  TT  PP"), font=ImageFont.truetype(str(t_reg_otf), 86), fill=gold)
     img.save(DIST / "proof_otf_charcoal_gold.png")
-    print("Saved proof_otf_charcoal_gold.png")
 
-
-def make_parchment():
-    W, H = 1920, 1200
-    img = Image.new("RGB", (W, H), (235, 227, 212))
-    d = ImageDraw.Draw(img)
+    # 2. Parchment TTF proof (Regular vs Alt Mirudhula)
+    img2 = Image.new("RGB", (1920, 1200), (235, 227, 212))
+    d2 = ImageDraw.Draw(img2)
     ink = (66, 64, 62)
-    d.text((70, 55), "DARBAR", font=ImageFont.truetype(str(REG_TTF), 255), fill=ink)
-    d.text((70, 345), "DARBAR", font=ImageFont.truetype(str(ALT_OTF), 255), fill=ink)
-    d.text((70, 645), "HAMMOCK  COFFEE  SWEET  LETTER", font=ImageFont.truetype(str(REG_TTF), 100), fill=ink)
-    d.text((70, 815), "ABCDEFGHIJKLM", font=ImageFont.truetype(str(REG_TTF), 108), fill=ink)
-    d.text((70, 975), "NOPQRSTUVWXYZ", font=ImageFont.truetype(str(REG_TTF), 108), fill=ink)
-    img.save(DIST / "proof_ttf_parchment.png")
-    print("Saved proof_ttf_parchment.png")
+    d2.text((70, 55), "MIRUDHULA", font=ImageFont.truetype(str(t_reg_ttf), 210), fill=ink)
+    d2.text((70, 330), "MIRUDHULA", font=ImageFont.truetype(str(t_alt_otf), 210), fill=ink)
+    d2.text((70, 625), shape_text("HAMMOCK  COFFEE  SWEET  LETTER"), font=ImageFont.truetype(str(t_reg_ttf), 96), fill=ink)
+    d2.text((70, 805), "ABCDEFGHIJKLM", font=ImageFont.truetype(str(t_reg_ttf), 108), fill=ink)
+    d2.text((70, 965), "NOPQRSTUVWXYZ", font=ImageFont.truetype(str(t_reg_ttf), 108), fill=ink)
+    img2.save(DIST / "proof_ttf_parchment.png")
 
-
-def make_uniform_az():
-    """Uniform-height 5-row A-Z poster rendered strictly from the compiled OTF."""
+    # 3. Uniform A-Z poster
     W, H = 1800, 2150
     bg = (235, 227, 212)
-    ink = (66, 64, 62)
-    img = Image.new("RGB", (W, H), bg)
-    d = ImageDraw.Draw(img)
-    font = ImageFont.truetype(str(REG_OTF), 295)
-    rows = ["ABCDE", "FGHIJ", "KLMNO", "PQRST", "UVWXYZ"]
-    row_ys = [90, 480, 870, 1260, 1650]
-    for r_idx, (row, y) in enumerate(zip(rows, row_ys)):
-        # Center each row cleanly with even gap
-        widths = [font.getbbox(ch)[2] - font.getbbox(ch)[0] for ch in row]
-        gap = 52 if len(row) == 5 else 30
-        total_w = sum(widths) + gap * (len(row) - 1)
-        x = (W - total_w) // 2
-        if x < 40:
-            # Slightly smaller row font? No, keep identical cap-height across ALL 26 letters!
-            f_row = ImageFont.truetype(str(REG_OTF), 260)
-            widths = [f_row.getbbox(ch)[2] - f_row.getbbox(ch)[0] for ch in row]
-            gap = 28
-            total_w = sum(widths) + gap * (len(row) - 1)
-            x = (W - total_w) // 2
-            for ch, cw in zip(row, widths):
-                d.text((x - f_row.getbbox(ch)[0], y), ch, font=f_row, fill=ink)
-                x += cw + gap
-        else:
-            for ch, cw in zip(row, widths):
-                d.text((x - font.getbbox(ch)[0], y), ch, font=font, fill=ink)
-                x += cw + gap
-    # Wait: make Row 5 fit at 295 too? If too wide, re-render ALL rows at exact same size (265)!
-    img = Image.new("RGB", (W, H), bg)
-    d = ImageDraw.Draw(img)
+    img3 = Image.new("RGB", (W, H), bg)
+    d3 = ImageDraw.Draw(img3)
     f_uni = ImageFont.truetype(str(REG_OTF), 255)
-    row_ys = [120, 500, 880, 1260, 1640]
-    for row, y in zip(rows, row_ys):
+    for row, y in zip(["ABCDE", "FGHIJ", "KLMNO", "PQRST", "UVWXYZ"], [120, 500, 880, 1260, 1640]):
         bbs = [f_uni.getbbox(ch) for ch in row]
         ws = [b[2] - b[0] for b in bbs]
-        gap = (W - 140 - sum(ws)) // (len(row) - 1)
-        gap = min(gap, 95)
-        total_w = sum(ws) + gap * (len(row) - 1)
-        x = (W - total_w) // 2
+        gap = min((W - 140 - sum(ws)) // (len(row) - 1), 95)
+        x = (W - (sum(ws) + gap * (len(row) - 1))) // 2
         for ch, b, cw in zip(row, bbs, ws):
-            d.text((x - b[0], y), ch, font=f_uni, fill=ink)
+            d3.text((x - b[0], y), ch, font=f_uni, fill=ink)
             x += cw + gap
-    img.save(DIST / "proof_az_uniform.png")
-    print("Saved proof_az_uniform.png (all 26 at identical 255px font size)")
+    img3.save(DIST / "proof_az_uniform.png")
 
-
-def make_alts_and_ligs():
-    W, H = 1920, 1180
-    bg = (235, 227, 212)
-    ink = (66, 64, 62)
-    muted = (110, 102, 92)
-    img = Image.new("RGB", (W, H), bg)
-    d = ImageDraw.Draw(img)
+    # 4. Alternates & Ligatures proof
+    img4 = Image.new("RGB", (1920, 1220), bg)
+    d4 = ImageDraw.Draw(img4)
     f_lbl = ImageFont.load_default()
     f_alt = ImageFont.truetype(str(ALT_OTF), 195)
-    f_lig = ImageFont.truetype(str(REG_OTF), 165)
-
-    d.text((70, 32), "ALTERNATES (ss01 / salt / Alt Edition):  E  T  A  O  I   /   N  S  H  R  D", fill=muted, font=f_lbl)
-    # Row 1: E T A O I
+    f_lig = ImageFont.truetype(str(t_reg_otf), 195)
+    d4.text((70, 32), "MIRUDHULA ALTERNATES (ss01 / salt / Alt Edition):  E  T  A  O  I   /   N  S  H  R  D", fill=(110, 102, 92), font=f_lbl)
     x = 70
     for ch in "ETAOI":
-        d.text((x, 68), ch, font=f_alt, fill=ink)
-        x += int(f_alt.getlength(ch)) + 75
-    # Row 2: N S H R D
+        d4.text((x, 68), ch, font=f_alt, fill=ink)
+        x += int(f_alt.getlength(ch)) + 78
     x = 70
     for ch in "NSHRD":
-        d.text((x, 300), ch, font=f_alt, fill=ink)
-        x += int(f_alt.getlength(ch)) + 75
+        d4.text((x, 300), ch, font=f_alt, fill=ink)
+        x += int(f_alt.getlength(ch)) + 78
+    d4.line([(70, 565), (1850, 565)], fill=(180, 170, 155), width=2)
+    d4.text((70, 590), "MIRUDHULA DOUBLE-LETTER LIGATURES (liga / dlig):  LL  MM  FF  SS   /   EE  OO  TT  PP", fill=(110, 102, 92), font=f_lbl)
+    x = 70
+    for i in range(4):
+        ch = chr(0xE000 + i)
+        d4.text((x, 632), ch, font=f_lig, fill=ink)
+        x += int(f_lig.getlength(ch)) + 68
+    x = 70
+    for i in range(4, 8):
+        ch = chr(0xE000 + i)
+        d4.text((x, 900), ch, font=f_lig, fill=ink)
+        x += int(f_lig.getlength(ch)) + 68
+    img4.save(DIST / "proof_alternates_ligatures.png")
 
-    d.line([(70, 565), (W - 70, 565)], fill=(180, 170, 155), width=2)
-    d.text((70, 590), "DOUBLE-LETTER LIGATURES (liga / dlig):  LL  MM  FF  SS   /   EE  OO  TT  PP", fill=muted, font=f_lbl)
-
-    # Row 3: LL MM FF SS (pass raw pairs — HarfBuzz/raqm in Pillow may or may not shape, check visually!)
-    # Draw using explicit ligature glyph rendering fallback check:
-    d.text((70, 628), "LL   MM   FF   SS", font=f_lig, fill=ink)
-    d.text((70, 875), "EE   OO   TT   PP", font=f_lig, fill=ink)
-
-    img.save(DIST / "proof_alternates_ligatures.png")
-    print("Saved proof_alternates_ligatures.png")
+    for p in (t_reg_otf, t_reg_ttf, t_alt_otf):
+        p.unlink(missing_ok=True)
+    print("All 4 Mirudhula v0.300 proof sheets rendered!")
 
 
-make_charcoal_gold()
-make_parchment()
-make_uniform_az()
-make_alts_and_ligs()
+if __name__ == "__main__":
+    main()

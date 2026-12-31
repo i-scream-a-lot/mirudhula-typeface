@@ -1,4 +1,4 @@
-name: Deploy Darbar Madhubani Studio to GitHub Pages
+name: Deploy Mirudhula Studio to GitHub Pages
 
 on:
   push:
