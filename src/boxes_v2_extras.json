@@ -1,0 +1,128 @@
+{
+  "E.alt": {
+    "source": "alternates_top10.jpg",
+    "x0": 52,
+    "y0": 76,
+    "x1": 264,
+    "y1": 386
+  },
+  "O.alt": {
+    "source": "alternates_top10.jpg",
+    "x0": 773,
+    "y0": 78,
+    "x1": 1037,
+    "y1": 385
+  },
+  "I.alt": {
+    "source": "alternates_top10.jpg",
+    "x0": 1072,
+    "y0": 78,
+    "x1": 1187,
+    "y1": 388
+  },
+  "N.alt": {
+    "source": "alternates_top10.jpg",
+    "x0": 54,
+    "y0": 452,
+    "x1": 277,
+    "y1": 760
+  },
+  "S.alt": {
+    "source": "alternates_top10.jpg",
+    "x0": 288,
+    "y0": 451,
+    "x1": 486,
+    "y1": 757
+  },
+  "H.alt": {
+    "source": "alternates_top10.jpg",
+    "x0": 511,
+    "y0": 452,
+    "x1": 736,
+    "y1": 759
+  },
+  "D.alt": {
+    "source": "alternates_top10.jpg",
+    "x0": 983,
+    "y0": 450,
+    "x1": 1196,
+    "y1": 758
+  },
+  "T.alt": {
+    "source": "alternates_tar_fixed.jpg",
+    "x0": 56,
+    "y0": 120,
+    "x1": 456,
+    "y1": 638
+  },
+  "A.alt": {
+    "source": "alternates_tar_fixed.jpg",
+    "x0": 428,
+    "y0": 121,
+    "x1": 914,
+    "y1": 638
+  },
+  "R.alt": {
+    "source": "alternates_tar_fixed.jpg",
+    "x0": 919,
+    "y0": 120,
+    "x1": 1289,
+    "y1": 638
+  },
+  "L_L": {
+    "source": "ligatures_double.jpg",
+    "x0": 43,
+    "y0": 77,
+    "x1": 371,
+    "y1": 339
+  },
+  "F_F": {
+    "source": "ligatures_double.jpg",
+    "x0": 699,
+    "y0": 73,
+    "x1": 986,
+    "y1": 345
+  },
+  "S_S": {
+    "source": "ligatures_double.jpg",
+    "x0": 999,
+    "y0": 78,
+    "x1": 1300,
+    "y1": 342
+  },
+  "E_E": {
+    "source": "ligatures_double.jpg",
+    "x0": 48,
+    "y0": 420,
+    "x1": 353,
+    "y1": 687
+  },
+  "T_T": {
+    "source": "ligatures_double.jpg",
+    "x0": 685,
+    "y0": 411,
+    "x1": 989,
+    "y1": 687
+  },
+  "P_P": {
+    "source": "ligatures_double.jpg",
+    "x0": 1004,
+    "y0": 417,
+    "x1": 1309,
+    "y1": 686
+  },
+  "M_M": {
+    "source": "ligatures_mm_oo.jpg",
+    "x0": 60,
+    "y0": 193,
+    "x1": 637,
+    "y1": 567
+  },
+  "O_O": {
+    "source": "ligatures_mm_oo.jpg",
+    "x0": 683,
+    "y0": 205,
+    "x1": 1286,
+    "y1": 578
+  }
+}

@@ -88,7 +88,47 @@ A single-weight, all-caps **Madhubani (Mithila) figurative display typeface** se
 * **`X`:** Replaced the slim crossed spears with two thick, richly patterned woven *Naga* royal banner-sashes with fringed tips crossing over the central warrior mask medallion.
 * All other letters remain locked and unchanged.
 
-## 6. Planned Next-Pass Extensions (Deferred)
+## 6. Top-10 Alternate Single Letters (`E`, `T`, `A`, `O`, `I`, `N`, `S`, `H`, `R`, `D`)
+
+![Darbar Madhubani Top-10 Alternate Letters](../src/alternates_top10.jpg)
+
+![Darbar Madhubani Refined T, A, R Alternates](../src/alternates_tar_fixed.jpg)
+
+| Letter | Heritage | Alternate Darbar Concept |
+| :---: | :--- | :--- |
+| **E** | Peshwa / Maratha | *Mashalchi* torch-bearer raising oil torch, triple-lamp tray & trailing sash |
+| **T** | Rajput | **Refined (`alternates_tar_fixed.jpg`):** Narrow centered courtier with flat horizontal turban-tail left & rolled *farman* scroll right (zero background block) |
+| **A** | Rajput / Punjabi | **Refined (`alternates_tar_fixed.jpg`):** Kneeling envoy & standing Maharaja handing a horizontal *farman* scroll, diagonal patterned sash uniting crowns (zero background block) |
+| **O** | Chola / Vijayanagara | Twin royal court peacocks (*mor*) kissing beak-to-beak forming a hollow ring |
+| **I** | Chola | Profile lamp maiden in *kiritam* crown with vertical brass *kuthu-vilakku* |
+| **N** | North-East *(Manipuri)* | Two *pung* drummers holding a tilted diagonal drum & taut strap |
+| **S** | Chola | Single sinuous royal court dancer bent in a full S-curve |
+| **H** | Punjabi / Sikh | Two *Nihang* guards in conical *dastars* carrying a *nagada* kettledrum |
+| **R** | Rajput | **Refined (`alternates_tar_fixed.jpg`):** Standing spearman facing warhorse whose brow touches his turban/face, horizontal spear mid-bar, both horse legs planted downward |
+| **D** | Vijayanagara | Spear guard + arching royal peacock curving seamlessly to his heel |
+
+---
+
+## 7. Double-Letter Ligatures (`LL`, `MM`, `FF`, `SS`, `EE`, `OO`, `TT`, `PP`)
+
+![Darbar Madhubani Double-Letter Ligatures](../src/ligatures_double.jpg)
+
+![Darbar Madhubani Refined MM & OO Ligatures](../src/ligatures_mm_oo.jpg)
+
+| Ligature | Heritage | Interlocking Scene |
+| :---: | :--- | :--- |
+| **LL** | Peshwa / Maratha | Two tandem *munshis* writing on paired *farman* scrolls |
+| **MM** | Vijayanagara / Mysore | **Refined (`ligatures_mm_oo.jpg`):** Four full-height guards forming two crisp `\|\/\|` valleys with peacock *chauris* & twin incense burners |
+| **FF** | North-East *(Manipuri)* | Two *pung* drummers sharing one continuous top scroll overhead |
+| **SS** | Peshwa / Maratha | Twin stacked *Lavani* dancer `S` curves passing a central *samai* oil lamp |
+| **EE** | Vijayanagara | Two tandem *rudra-veena* musicians sharing one continuous top scroll |
+| **OO** | Chola | **Refined (`ligatures_mm_oo.jpg`):** Two full, round circular rings of arched Chola ladies kissing back-to-back at mid-height |
+| **TT** | Chola | Twin *chhatra* umbrella bearers whose fringed parasols meet edge-to-edge |
+| **PP** | Rajput | Two tandem Maharajas with braided *hookah* hoses & brass bulbs *(minor touch at right turban)* |
+
+---
+
+## 8. Planned Next-Pass Extensions (Deferred)
 * **OpenType Alternates:** Second variants for high-frequency letters (`A`, `R`, `D`, `N`, `S`) featuring regional swaps (e.g., Rajput *R*, Mysore *R*).
 * **Discretionary Ligatures:** Scene-shifting word ligatures (e.g., `DARBAR`, `SHAHI`).
 * **Color Inversion:** Same vector geometry exported in light-on-dark palettes (gold/charcoal, vermilion/navy, ochre/terracotta).

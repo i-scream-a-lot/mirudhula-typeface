@@ -1,4 +1,4 @@
-"""Upscale, binarize (sharp_128), and trace all 26 glyphs (A-Z) to SVG with potrace."""
+"""Upscale, binarize (sharp_128), and trace all glyphs (base A-Z + .alt + ligatures) with potrace."""
 import subprocess
 from pathlib import Path
 import numpy as np
@@ -11,22 +11,23 @@ PBM_DIR = ROOT / "glyphs_pbm"
 SVG_DIR.mkdir(exist_ok=True)
 PBM_DIR.mkdir(exist_ok=True)
 
-SCALE = 5
 THRESH = 128
-LETTERS = [chr(c) for c in range(ord("A"), ord("Z") + 1)]
+pngs = sorted(PNG_DIR.glob("*.png"))
+print(f"Found {len(pngs)} glyph PNGs to trace...")
 
-for letter in LETTERS:
-    src = PNG_DIR / f"{letter}.png"
+for src in pngs:
+    name = src.stem
     img = Image.open(src).convert("L")
-    up = img.resize((img.width * SCALE, img.height * SCALE), Image.Resampling.LANCZOS)
+    # Keep target working height roughly ~900-1200 px before potrace for consistent curve fidelity
+    scale = 5 if img.height < 250 else (3 if img.height > 420 else 4)
+    up = img.resize((img.width * scale, img.height * scale), Image.Resampling.LANCZOS)
     sharp = up.filter(ImageFilter.UnsharpMask(radius=3.0, percent=185, threshold=2))
     arr = np.array(sharp)
-    # 0 = black (ink), 255 = white (background)
     bw = np.where(arr < THRESH, 0, 255).astype(np.uint8)
-    pbm_path = PBM_DIR / f"{letter}.pbm"
+    pbm_path = PBM_DIR / f"{name}.pbm"
     Image.fromarray(bw, mode="L").convert("1", dither=Image.Dither.NONE).save(pbm_path)
 
-    svg_path = SVG_DIR / f"{letter}.svg"
+    svg_path = SVG_DIR / f"{name}.svg"
     subprocess.run(
         [
             "potrace",
@@ -45,4 +46,4 @@ for letter in LETTERS:
         ],
         check=True,
     )
-    print(f"Traced {letter}: {svg_path.stat().st_size:,} bytes")
+    print(f"  {name:6s} (scale={scale}x, src={img.width}x{img.height}) -> {svg_path.stat().st_size:,} bytes")

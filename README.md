@@ -1,33 +1,65 @@
 # Darbar Madhubani
 
-An all-caps **Madhubani (Mithila) figurative display typeface** (`v0.100` draft) set in a **mid-18th century (1750s) classical Indian *darbar*** (royal court). Every letter `A`–`Z` is formed directly out of royal figures, dancers, musicians, court animals, weapons, scrolls, and regional *pagadis*/crowns—drawing from **Rajput**, **Peshwa / Maratha**, **Chola**, **Vijayanagara / Mysore**, **North-East (Ahom, Manipuri, Naga)**, and **Punjabi / Sikh** royal traditions.
+An all-caps **Madhubani (Mithila) figurative display typeface** (`v0.200`) set in a **mid-18th century (1750s) classical Indian *darbar*** (royal court). Every letter is formed directly out of royal figures, dancers, musicians, court animals, weapons, scrolls, and regional *pagadis*/crowns—drawing from **Rajput**, **Peshwa / Maratha**, **Chola**, **Vijayanagara / Mysore**, **North-East (Ahom, Manipuri, Naga)**, and **Punjabi / Sikh** royal traditions.
 
-![Darbar Madhubani rendered in antique gold on charcoal (OTF)](dist/proof_otf_charcoal_gold.png)
+**44 custom glyphs included:** 26 base letters (`A`–`Z`), **10 stylistic alternates** (`E, T, A, O, I, N, S, H, R, D`), and **8 interlocking double-letter ligatures** (`LL, MM, FF, SS, EE, OO, TT, PP`).
 
-![Darbar Madhubani rendered in charcoal on parchment (TTF)](dist/proof_ttf_parchment.png)
+![Darbar Madhubani v0.200 in antique gold on charcoal (OTF)](dist/proof_otf_charcoal_gold.png)
 
-## Downloads (`v0.100` Draft)
+## Downloads (`v0.200`)
 
-| Format | File | Size | Use Case |
-| :--- | :--- | :---: | :--- |
-| **OpenType CFF (`.otf`)** | [`dist/DarbarMadhubaniDraft-Regular.otf`](dist/DarbarMadhubaniDraft-Regular.otf) | ~545 KB | Desktop (macOS, Windows, Figma, Illustrator, Affinity) |
-| **TrueType (`.ttf`)** | [`dist/DarbarMadhubaniDraft-Regular.ttf`](dist/DarbarMadhubaniDraft-Regular.ttf) | ~512 KB | Desktop, apps, cross-platform compatibility |
-| **Web Font (`.woff2`)** | [`dist/DarbarMadhubaniDraft-Regular.woff2`](dist/DarbarMadhubaniDraft-Regular.woff2) | ~191 KB | Web embeds via `@font-face` |
-| **Interactive Tester** | [`dist/specimen.html`](dist/specimen.html) | — | Live browser preview (sizes, tracking, 5 darbar palettes) |
+### 1. Standard Edition — `Darbar Madhubani` *(Base `A–Z` + OpenType `ss01`/`salt` Alternates + `liga`/`dlig` Ligatures)*
 
-### Quick Install
-* **macOS:** Download the `.otf` (or `.ttf`), double-click it, and click **Install Font** in Font Book.
+| Format | File | Size |
+| :--- | :--- | :---: |
+| **OpenType CFF (`.otf`)** | [`dist/DarbarMadhubani-Regular.otf`](dist/DarbarMadhubani-Regular.otf) | ~1.18 MB |
+| **TrueType (`.ttf`)** | [`dist/DarbarMadhubani-Regular.ttf`](dist/DarbarMadhubani-Regular.ttf) | ~1.11 MB |
+| **Web Font (`.woff2`)** | [`dist/DarbarMadhubani-Regular.woff2`](dist/DarbarMadhubani-Regular.woff2) | ~418 KB |
+
+### 2. Alternates-Default Edition — `Darbar Madhubani Alt` *(For apps without OpenType toggles — Canva, Word, Google Docs, Keynote)*
+
+| Format | File | Size |
+| :--- | :--- | :---: |
+| **OpenType CFF (`.otf`)** | [`dist/DarbarMadhubaniAlt-Regular.otf`](dist/DarbarMadhubaniAlt-Regular.otf) | ~1.18 MB |
+| **TrueType (`.ttf`)** | [`dist/DarbarMadhubaniAlt-Regular.ttf`](dist/DarbarMadhubaniAlt-Regular.ttf) | ~1.11 MB |
+| **Web Font (`.woff2`)** | [`dist/DarbarMadhubaniAlt-Regular.woff2`](dist/DarbarMadhubaniAlt-Regular.woff2) | ~418 KB |
+
+> Install **both** fonts so you can freely mix and match base and alternate glyphs even in apps that don't expose OpenType switches.
+
+* **Interactive Browser Tester:** [`dist/specimen.html`](dist/specimen.html) — live toggles for **Alternates (`ss01`)**, **Double Ligatures (`liga`)**, size, tracking, and 5 darbar palettes.
+
+## Uniform-Height A–Z Poster (`v0.200`)
+
+![Uniform-height A-Z specimen rendered from the compiled font](dist/proof_az_uniform.png)
+
+## Alternates & Double-Letter Ligatures
+
+![10 stylistic alternates and 8 double-letter ligatures](dist/proof_alternates_ligatures.png)
+
+![Darbar Madhubani Regular vs Alt edition in charcoal on parchment](dist/proof_ttf_parchment.png)
+
+### How to Use the OpenType Alternates & Ligatures
+* **Figma / Illustrator / InDesign / Affinity / Photoshop:** Select **Darbar Madhubani**, then toggle **Stylistic Set 1 (`ss01`)** or **Stylistic Alternates (`salt`)** to swap `E, T, A, O, I, N, S, H, R, D` individually or together. Double-letter ligatures (`LL, MM, FF, SS, EE, OO, TT, PP`) turn on automatically via **Standard Ligatures (`liga`)** and are also listed under **Discretionary Ligatures (`dlig`)**.
+* **CSS / Web:**
+  ```css
+  /* Enable alternates + double ligatures */
+  font-feature-settings: "ss01" 1, "liga" 1, "dlig" 1;
+  /* Turn double ligatures off */
+  font-feature-settings: "liga" 0, "dlig" 0;
+  ```
+* **Canva / Word / Keynote:** Pick **`Darbar Madhubani Alt`** directly from your font menu for the 10 alternate letters (`ss01` inside that edition switches back to the original `v11` glyphs).
+
+## Quick Install
+* **macOS:** Download the `.otf` (or `.ttf`), double-click, and click **Install Font** in Font Book.
 * **Windows:** Right-click the `.ttf` or `.otf` and choose **Install**.
-* **Web preview:** Run a local static server from `dist/` (e.g., `python3 -m http.server`) and open `http://localhost:8000/specimen.html`.
+* **Web preview:** Run `python3 -m http.server` inside `dist/` and open `http://localhost:8000/specimen.html`.
 
-> **Draft note (`v0.100`):** Glyphs were traced from an `864 × 1152 px` master specimen sheet (`src/specimen_v11.jpg`). Lowercase `a`–`z` maps to the uppercase `A`–`Z` glyphs plus `space`. Numerals, punctuation, custom kerning pairs, an alternate medium-weight `X`, and higher-resolution vector cleanup are planned for `v0.200`.
+## Can I Use This on Google Keyboard (Gboard)?
+**Gboard does not allow installing custom `.ttf`/`.otf` fonts** directly into the keyboard—messaging apps send plain Unicode characters and let the *receiver's* device choose the font. Instead, you can:
+1. **Export words/phrases as PNG stickers** (using `dist/specimen.html` + a screenshot or sticker-maker app) to share in WhatsApp, Telegram, or Instagram Stories.
+2. **Use in design/video apps** that load installed fonts (Figma, Illustrator, Photoshop, Affinity, Keynote, CapCut/desktop editors).
 
-## Master Specimen Sheet (`v11`)
-
-![Mid-18th Century Indian Darbar A–Z Specimen Sheet](src/specimen_v11.jpg)
-
-## Heritage Breakdown
-
+## Heritage Breakdown (`A`–`Z` Base Set)
 * **Rajput (Mewar / Marwar / Jaipur):** `A`, `D`, `P`, `R`, `V`
 * **Peshwa / Maratha (Pune / Deccan):** `B`, `G`, `K`, `L`, `S`
 * **North-East (Ahom / Manipuri / Naga):** `F`, `I`, `J`, `U`, `X`
@@ -35,25 +67,23 @@ An all-caps **Madhubani (Mithila) figurative display typeface** (`v0.100` draft)
 * **Vijayanagara / Mysore:** `E`, `H`, `M`, `W`
 * **Punjabi / Sikh Royal (Misls / Pahari):** `Q`, `Y`, `Z`
 
-See [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md) for the complete A–Z character, prop, anatomy, and regional *pagadi*/crown map.
+See [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md) for the complete character, prop, anatomy, alternate, ligature, and regional *pagadi*/crown map.
 
 ## Rebuild From Source
-
 Requires Python 3.10+ and [`potrace`](https://potrace.sourceforge.net/) (`brew install potrace`).
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python3 slice_glyphs.py
+.venv/bin/python3 slice_extras.py
 .venv/bin/python3 trace_all.py
 .venv/bin/python3 build_font.py
 .venv/bin/python3 render_proof.py
 ```
 
 ## Inspiration & Cultural Context
-
-This project celebrates the **Madhubani (Mithila)** folk-art tradition of Bihar, India, and takes conceptual inspiration from the figurative storytelling approach demonstrated in *The Ramayana* typeface by **The Typecraft Initiative** (Ishan Khosla with master artists Pushpa Kumari and Pradyumna Kumar). All 26 *Darbar* glyph concepts and designs in this repository are original and distinct.
+This project celebrates the **Madhubani (Mithila)** folk-art tradition of Bihar, India, and takes conceptual inspiration from the figurative storytelling approach demonstrated in *The Ramayana* typeface by **The Typecraft Initiative** (Ishan Khosla with master artists Pushpa Kumari and Pradyumna Kumar). All 44 *Darbar* glyph designs in this repository are original and distinct.
 
 ## License
-
-Draft prototype — license selection pending before final public release (e.g., SIL OFL 1.1 or MIT).
+Draft prototype (`v0.200`) — license selection pending before final public release (e.g., SIL OFL 1.1 or MIT).

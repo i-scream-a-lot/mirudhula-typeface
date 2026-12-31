@@ -3,13 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Darbar Madhubani Draft — Font Tester</title>
+  <title>Darbar Madhubani v0.200 — Interactive Font Tester</title>
   <style>
     @font-face {
-      font-family: "Darbar Madhubani Draft";
-      src: url("./DarbarMadhubaniDraft-Regular.woff2") format("woff2"),
-           url("./DarbarMadhubaniDraft-Regular.otf") format("opentype"),
-           url("./DarbarMadhubaniDraft-Regular.ttf") format("truetype");
+      font-family: "Darbar Madhubani";
+      src: url("./DarbarMadhubani-Regular.woff2") format("woff2"),
+           url("./DarbarMadhubani-Regular.otf") format("opentype"),
+           url("./DarbarMadhubani-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Darbar Madhubani Alt";
+      src: url("./DarbarMadhubaniAlt-Regular.woff2") format("woff2"),
+           url("./DarbarMadhubaniAlt-Regular.otf") format("opentype"),
+           url("./DarbarMadhubaniAlt-Regular.ttf") format("truetype");
       font-weight: 400;
       font-style: normal;
       font-display: swap;
@@ -18,8 +28,10 @@
     :root {
       --bg: #ebe3d4;
       --fg: #42403e;
-      --panel: rgba(255, 255, 255, 0.55);
+      --panel: rgba(255, 255, 255, 0.58);
       --border: rgba(66, 64, 62, 0.22);
+      --active-bg: #42403e;
+      --active-fg: #ebe3d4;
     }
 
     body {
@@ -31,34 +43,24 @@
     }
 
     .wrap {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 28px 24px 64px;
     }
 
-    h1 {
-      font-size: 18px;
-      font-weight: 600;
-      margin: 0 0 6px;
-      letter-spacing: 0.02em;
-    }
-
-    .sub {
-      margin: 0 0 20px;
-      font-size: 13px;
-      opacity: 0.78;
-    }
+    h1 { font-size: 20px; font-weight: 650; margin: 0 0 6px; }
+    .sub { margin: 0 0 18px; font-size: 13px; opacity: 0.78; }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px 20px;
+      gap: 10px 16px;
       align-items: center;
       padding: 14px 16px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .controls label {
@@ -66,56 +68,59 @@
       font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .swatch {
+    .btn {
       border: 1px solid var(--border);
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 6px;
       font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
       background: transparent;
       color: inherit;
     }
 
+    .btn.active {
+      background: var(--active-bg);
+      color: var(--active-fg);
+      border-color: var(--active-bg);
+    }
+
     .specimen-box {
-      font-family: "Darbar Madhubani Draft", serif;
-      font-size: 150px;
+      font-family: "Darbar Madhubani", serif;
+      font-size: 145px;
       line-height: 1.25;
       letter-spacing: 0.02em;
+      font-feature-settings: "liga" 1, "dlig" 1, "ss01" 0;
       padding: 28px 18px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      min-height: 210px;
+      min-height: 200px;
       outline: none;
       word-break: break-word;
     }
 
-    .samples {
-      margin-top: 32px;
-      display: grid;
-      gap: 20px;
-    }
-
-    .sample-label {
+    .section-title {
       font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.68;
-      margin-bottom: 6px;
+      letter-spacing: 0.09em;
+      opacity: 0.7;
+      margin: 32px 0 10px;
     }
 
-    .sample-text {
-      font-family: "Darbar Madhubani Draft", serif;
-      line-height: 1.22;
-    }
-
-    .grid-az {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
       gap: 12px;
-      margin-top: 12px;
+    }
+
+    .grid-wide {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
     }
 
     .card {
@@ -123,17 +128,33 @@
       border-radius: 8px;
       padding: 14px 8px 10px;
       text-align: center;
+      cursor: pointer;
     }
 
-    .card-glyph {
-      font-family: "Darbar Madhubani Draft", serif;
+    .card:hover { background: var(--panel); }
+
+    .glyph {
+      font-family: "Darbar Madhubani", serif;
       font-size: 92px;
       line-height: 1.05;
     }
 
+    .glyph-alt {
+      font-family: "Darbar Madhubani Alt", serif;
+      font-size: 92px;
+      line-height: 1.05;
+    }
+
+    .glyph-lig {
+      font-family: "Darbar Madhubani", serif;
+      font-size: 82px;
+      line-height: 1.08;
+      font-feature-settings: "liga" 1, "dlig" 1;
+    }
+
     .card-label {
       font-size: 11px;
-      opacity: 0.68;
+      opacity: 0.72;
       margin-top: 6px;
       font-family: ui-monospace, monospace;
     }
@@ -141,32 +162,31 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>Darbar Madhubani Draft (v0.100)</h1>
-    <p class="sub">Prototype compiled from the 864×1152 A–Z specimen sheet (v11). Click the box below to type any text — lowercase automatically maps to capitals.</p>
+    <h1>Darbar Madhubani (v0.200)</h1>
+    <p class="sub">44 custom glyphs: 26 base letters (<code>A–Z</code>), 10 stylistic alternates (<code>ss01</code>/<code>salt</code>), and 8 double-letter ligatures (<code>liga</code>/<code>dlig</code>). Click any card to append it to the typing box.</p>
 
     <div class="controls">
-      <label>Size <input id="size" type="range" min="48" max="260" value="150"> <span id="sizeVal">150px</span></label>
+      <label>Size <input id="size" type="range" min="48" max="240" value="145"> <span id="sizeVal">145px</span></label>
       <label>Tracking <input id="track" type="range" min="-0.04" max="0.20" step="0.01" value="0.02"> <span id="trackVal">0.02em</span></label>
-      <button class="swatch" data-bg="#ebe3d4" data-fg="#42403e">Parchment</button>
-      <button class="swatch" data-bg="#1c1c1e" data-fg="#d0a955">Charcoal / Gold</button>
-      <button class="swatch" data-bg="#0b1026" data-fg="#e8303b">Navy / Crimson</button>
-      <button class="swatch" data-bg="#9e3418" data-fg="#e6ae44">Terracotta / Ochre</button>
-      <button class="swatch" data-bg="#0b1026" data-fg="#e3b12c">Navy / Marigold</button>
+      <button id="toggleAlt" class="btn" type="button">Alternates (ss01): OFF</button>
+      <button id="toggleLig" class="btn active" type="button">Double Ligatures (liga): ON</button>
+      <button class="btn swatch" data-bg="#ebe3d4" data-fg="#42403e" data-dark="0">Parchment</button>
+      <button class="btn swatch" data-bg="#1c1c1e" data-fg="#d0a955" data-dark="1">Charcoal / Gold</button>
+      <button class="btn swatch" data-bg="#0b1026" data-fg="#e8303b" data-dark="1">Navy / Crimson</button>
+      <button class="btn swatch" data-bg="#9e3418" data-fg="#e6ae44" data-dark="1">Terracotta / Ochre</button>
+      <button class="btn swatch" data-bg="#0b1026" data-fg="#e3b12c" data-dark="1">Navy / Marigold</button>
     </div>
 
-    <div id="live" class="specimen-box" contenteditable="true" spellcheck="false">DARBAR</div>
+    <div id="live" class="specimen-box" contenteditable="true" spellcheck="false">DARBAR MOON</div>
 
-    <div class="samples">
-      <div>
-        <div class="sample-label">Heritage Test Words</div>
-        <div class="sample-text" style="font-size: 96px;">RAJPUT PESHWA CHOLA<br>VIJAYANAGARA AHOM SIKH</div>
-      </div>
+    <div class="section-title">10 Stylistic Alternates (ss01 / Alt Edition) — E T A O I N S H R D</div>
+    <div id="altGrid" class="grid"></div>
 
-      <div>
-        <div class="sample-label">Complete Alphabet (A–Z)</div>
-        <div id="grid" class="grid-az"></div>
-      </div>
-    </div>
+    <div class="section-title">8 Double-Letter Ligatures (liga / dlig) — LL MM FF SS EE OO TT PP</div>
+    <div id="ligGrid" class="grid-wide"></div>
+
+    <div class="section-title">Complete Base Alphabet (A–Z)</div>
+    <div id="baseGrid" class="grid"></div>
   </div>
 
   <script>
@@ -175,32 +195,55 @@
     const sizeVal = document.getElementById("sizeVal");
     const track = document.getElementById("track");
     const trackVal = document.getElementById("trackVal");
+    const toggleAlt = document.getElementById("toggleAlt");
+    const toggleLig = document.getElementById("toggleLig");
 
-    size.addEventListener("input", () => {
-      live.style.fontSize = size.value + "px";
-      sizeVal.textContent = size.value + "px";
-    });
-    track.addEventListener("input", () => {
-      live.style.letterSpacing = track.value + "em";
-      trackVal.textContent = track.value + "em";
-    });
+    let altOn = false;
+    let ligOn = true;
+
+    function applyFeatures() {
+      live.style.fontFeatureSettings = `"liga" ${ligOn ? 1 : 0}, "dlig" ${ligOn ? 1 : 0}, "ss01" ${altOn ? 1 : 0}`;
+      toggleAlt.textContent = `Alternates (ss01): ${altOn ? "ON" : "OFF"}`;
+      toggleAlt.classList.toggle("active", altOn);
+      toggleLig.textContent = `Double Ligatures (liga): ${ligOn ? "ON" : "OFF"}`;
+      toggleLig.classList.toggle("active", ligOn);
+    }
+
+    toggleAlt.addEventListener("click", () => { altOn = !altOn; applyFeatures(); });
+    toggleLig.addEventListener("click", () => { ligOn = !ligOn; applyFeatures(); });
+    size.addEventListener("input", () => { live.style.fontSize = size.value + "px"; sizeVal.textContent = size.value + "px"; });
+    track.addEventListener("input", () => { live.style.letterSpacing = track.value + "em"; trackVal.textContent = track.value + "em"; });
+
     document.querySelectorAll(".swatch").forEach(btn => {
       btn.addEventListener("click", () => {
+        const dark = btn.dataset.dark === "1";
         document.documentElement.style.setProperty("--bg", btn.dataset.bg);
         document.documentElement.style.setProperty("--fg", btn.dataset.fg);
-        const dark = ["#1c1c1e", "#0b1026", "#9e3418"].includes(btn.dataset.bg);
-        document.documentElement.style.setProperty("--panel", dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.55)");
+        document.documentElement.style.setProperty("--active-bg", btn.dataset.fg);
+        document.documentElement.style.setProperty("--active-fg", btn.dataset.bg);
+        document.documentElement.style.setProperty("--panel", dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.58)");
         document.documentElement.style.setProperty("--border", dark ? "rgba(255,255,255,0.22)" : "rgba(66,64,62,0.22)");
       });
     });
 
-    const grid = document.getElementById("grid");
-    for (let c = 65; c <= 90; c++) {
-      const ch = String.fromCharCode(c);
+    function addCard(container, text, cls, label) {
       const card = document.createElement("div");
       card.className = "card";
-      card.innerHTML = `<div class="card-glyph">${ch}</div><div class="card-label">${ch} · U+00${c.toString(16).toUpperCase()}</div>`;
-      grid.appendChild(card);
+      card.innerHTML = `<div class="${cls}">${text}</div><div class="card-label">${label}</div>`;
+      card.addEventListener("click", () => { live.textContent += text; });
+      container.appendChild(card);
+    }
+
+    const altGrid = document.getElementById("altGrid");
+    ["E", "T", "A", "O", "I", "N", "S", "H", "R", "D"].forEach(ch => addCard(altGrid, ch, "glyph-alt", `${ch}.alt (ss01)`));
+
+    const ligGrid = document.getElementById("ligGrid");
+    ["LL", "MM", "FF", "SS", "EE", "OO", "TT", "PP"].forEach(pair => addCard(ligGrid, pair, "glyph-lig", `${pair} (liga/dlig)`));
+
+    const baseGrid = document.getElementById("baseGrid");
+    for (let c = 65; c <= 90; c++) {
+      const ch = String.fromCharCode(c);
+      addCard(baseGrid, ch, "glyph", `${ch} · U+00${c.toString(16).toUpperCase()}`);
     }
   </script>
 </body>
