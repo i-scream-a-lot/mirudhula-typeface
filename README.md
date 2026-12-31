@@ -26,7 +26,7 @@ An all-caps **Madhubani (Mithila) figurative display typeface** (`v0.201`) set i
 
 > Install **both** fonts so you can freely mix and match base and alternate glyphs even in apps that don't expose OpenType switches.
 
-* **Interactive Browser Tester:** [`dist/specimen.html`](dist/specimen.html) — live toggles for **Alternates (`ss01`)**, **Double Ligatures (`liga`)**, size, tracking, and 5 darbar palettes.
+* **Interactive Sharp SVG & Font Studio:** [`dist/specimen.html`](dist/specimen.html) — **Sharp SVG Vector Mode** (default ON, bypasses browser/macOS text stem-darkening so every bead, eye, and feather stays razor-sharp!), side-by-side **Web Font (WOFF2)** toggle, **Alternates (`ss01`)** & **Double Ligatures (`liga`)** toggles, 5 darbar palettes, click-to-insert SVG cards, and one-click **Download SVG / PNG / Transparent PNG** export. *(Built by `build_svg_specimen.py`; works offline on double-click.)*
 
 ## Uniform-Height A–Z Poster (`v0.200`)
 
@@ -80,6 +80,7 @@ python3 -m venv .venv
 .venv/bin/python3 trace_all.py
 .venv/bin/python3 build_font.py
 .venv/bin/python3 render_proof.py
+.venv/bin/python3 build_svg_specimen.py
 ```
 
 ## Inspiration & Cultural Context
