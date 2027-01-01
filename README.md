@@ -4,7 +4,7 @@
 
 # Mirudhula
 
-**Mirudhula** is an all-caps **Madhubani (Mithila) figurative display typeface** (`v0.420`) inspired by a **mid-18th century (1750s) classical Indian royal court**, uniting **8 Indian royal heritages**: **Rajput**, **Peshwa / Maratha**, **Chola**, **Vijayanagara / Mysore**, **North-East (Ahom, Manipuri, Naga)**, **Punjabi / Sikh**, **Mauryan**, and **Bengali**.
+**Mirudhula** is an all-caps **Madhubani (Mithila) figurative display typeface** (`v0.421`) inspired by a **mid-18th century (1750s) classical Indian royal court**, uniting **8 Indian royal heritages**: **Rajput**, **Peshwa / Maratha**, **Chola**, **Vijayanagara / Mysore**, **North-East (Ahom, Manipuri, Naga)**, **Punjabi / Sikh**, **Mauryan**, and **Bengali**.
 
 **60 custom glyphs included:** 26 base letters (`A`–`Z`), **10 stylistic alternates** (`E, T, A, O, I, N, S, H, R, D`), **8 interlocking double-letter ligatures** (`LL, MM, FF, SS, EE, OO, TT, PP`), and **16 Mauryan & Bengali punctuation/symbol marks** (`. , : ; ' " ! ? - — / ( ) & * ₹`).
 
@@ -12,7 +12,7 @@
 
 Type any word, phrase, or price online, toggle **Sharp SVG** vs **Web Font (WOFF2)**, switch **Alternates (`ss01`)** and **Double Ligatures (`liga`)**, pick from 5 royal court palettes, and export **SVG**, **PNG**, or **transparent PNG** stickers directly from your browser.
 
-![Mirudhula v0.420 in antique gold on charcoal (OTF)](dist/proof_otf_charcoal_gold.png)
+![Mirudhula v0.421 in antique gold on charcoal (OTF)](dist/proof_otf_charcoal_gold.png)
 
 ## Official Brand Mark
 
@@ -22,7 +22,7 @@ The **Mirudhula** emblem fuses **ancient Indian *Trimukha* (three-faced) *asura*
 * **Transparent PNG:** [`brand/mirudhula_logo_transparent.png`](brand/mirudhula_logo_transparent.png)
 * **Icons:** [`brand/mirudhula_icon_256.png`](brand/mirudhula_icon_256.png) · [`brand/mirudhula_favicon_64.png`](brand/mirudhula_favicon_64.png)
 
-## Downloads (`v0.420`)
+## Downloads (`v0.421`)
 
 ### 1. Standard Edition — `Mirudhula` *(Base `A–Z` + OpenType `ss01`/`salt` Alternates + `liga`/`dlig` Ligatures + 16 Punctuation Marks)*
 
@@ -48,7 +48,7 @@ The **Mirudhula** emblem fuses **ancient Indian *Trimukha* (three-faced) *asura*
 
 Featuring an **arched royal warhorse & bell `?`**, **coiled royal elephant & *mahout* `&`**, **crossed *trishul*-arrows & sacred *Nandi* cow `*`**, **hooded *King Cobra* & twin royal arrows `₹`**, **mirrored curved *Rajput* archery bows `(` `)`**, Mauryan *stambha* pillar `!`, *dhamma-chakra* wheel `.`, Bengali *kalka* paisley `,`, and *pradeep* oil lamps `:` `;`.
 
-![Mirudhula v0.420 punctuation proof](dist/proof_punctuation.png)
+![Mirudhula v0.421 punctuation proof](dist/proof_punctuation.png)
 
 ## Uniform-Height A–Z Poster
 
@@ -93,4 +93,4 @@ python3 -m venv .venv
 **Mirudhula** celebrates the **Madhubani (Mithila)** folk-art tradition of Bihar, India, and takes conceptual inspiration from the figurative storytelling approach demonstrated in *The Ramayana* typeface by **The Typecraft Initiative** (Ishan Khosla with master artists Pushpa Kumari and Pradyumna Kumar). All 60 **Mirudhula** glyph designs and the **Trimukha Asura–Oni** brand mark in this repository are original and distinct.
 
 ## License
-Draft release (`v0.420`) — license selection pending before final public release (e.g., SIL OFL 1.1 or MIT).
+Draft release (`v0.421`) — license selection pending before final public release (e.g., SIL OFL 1.1 or MIT).

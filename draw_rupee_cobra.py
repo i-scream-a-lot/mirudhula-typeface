@@ -183,16 +183,19 @@ def build_royal_arrow(y_mid: float, x_left: float, x_right: float, shaft_h: floa
 
 
 def draw_king_cobra_rupee() -> Image.Image:
-    # ── 1) Layer 1: Arrows (top bar y=52, middle bar y=274) ──────────────────
-    # Generous breathing room between y=52 and y=274 gives the Cobra head clean air!
-    top_sil, top_cut = build_royal_arrow(y_mid=52.0, x_left=18.0, x_right=578.0, shaft_h=34.0, vane_h=24.0)
-    mid_sil, mid_cut = build_royal_arrow(y_mid=274.0, x_left=18.0, x_right=556.0, shaft_h=33.0, vane_h=23.0)
+    # ── 1) Layer 1: Arrows (top bar y=56, middle bar y=248) ──────────────────
+    # Top bar sits slightly lower & fuses seamlessly into the Cobra's crown/brow + hood neck
+    # so the silhouette reads as ONE solid welded ₹ glyph (zero gap!).
+    top_y = 56.0
+    mid_y = 248.0
+    top_sil, top_cut = build_royal_arrow(y_mid=top_y, x_left=18.0, x_right=578.0, shaft_h=34.0, vane_h=22.0)
+    mid_sil, mid_cut = build_royal_arrow(y_mid=mid_y, x_left=18.0, x_right=556.0, shaft_h=33.0, vane_h=22.0)
 
     # ── 2) Layer 2: Smooth C1 King Cobra Spine obeying exact ₹ proportions ───
-    # Note: Knee sits cleanly around (94, 474), outer hood arch reaches x~442,
-    # diagonal slashes straight from (94,474) -> (468,756) + delicate upturned whip tail!
-    c_hood = eval_cubic((238.0, 148.0), (382.0, 114.0), (416.0, 236.0), (366.0, 340.0), 100)
-    c_belly = eval_cubic((366.0, 340.0), (318.0, 440.0), (194.0, 466.0), (94.0, 472.0), 90)
+    # Hood starts RIGHT INSIDE the top arrow (y=72) so the curved र arch fuses solidly
+    # into the shirorekha bar with zero air gap and zero bump poking above y=39!
+    c_hood = eval_cubic((256.0, 82.0), (400.0, 82.0), (426.0, 214.0), (370.0, 332.0), 100)
+    c_belly = eval_cubic((370.0, 332.0), (318.0, 438.0), (194.0, 466.0), (94.0, 472.0), 90)
     # Tight crisp hair-pin bend rounded cleanly at Devanagari ₹ knee!
     c_diag = eval_cubic((94.0, 472.0), (170.0, 530.0), (324.0, 650.0), (464.0, 756.0), 110)
     c_tail = eval_cubic((464.0, 756.0), (496.0, 778.0), (522.0, 756.0), (506.0, 734.0), 40)
@@ -247,48 +250,52 @@ def draw_king_cobra_rupee() -> Image.Image:
     dch.polygon(halo_l, fill=255)
     dch.ellipse([spt(48, 430), spt(136, 514)], fill=255)
 
-    # Sleek royal hooded King Cobra HEAD facing LEFT in the wide clean gap (y=114..216)!
-    # Positioned strictly BELOW top arrow (bottom y=89) and ABOVE middle arrow (top y=236)!
+    # Sleek royal hooded King Cobra HEAD facing LEFT, FUSED directly up into the top arrow!
+    # Crown welds flush into bottom of top arrow shaft (y=56..73); eye, brow, jaw & tongue sit
+    # cleanly below y=73 and right of the top arrow's bottom feather vanes!
     head_poly = [
-        (258.0, 128.0), (222.0, 114.0), (178.0, 116.0), (144.0, 132.0),  # proud arched crown
-        (116.0, 152.0), (121.0, 169.0), (150.0, 171.0), (186.0, 165.0),  # crisp upper snout
-        (170.0, 180.0), (138.0, 192.0), (125.0, 204.0), (150.0, 211.0),  # open lower jaw!
-        (202.0, 204.0), (254.0, 192.0), (288.0, 166.0),                  # throat flows seamlessly into hood
+        (308.0, 56.0), (218.0, 56.0), (190.0, 72.0), (156.0, 96.0),   # flat crown fused flush into arrow!
+        (134.0, 118.0), (139.0, 134.0), (168.0, 136.0), (200.0, 130.0), # crisp upper snout
+        (184.0, 145.0), (156.0, 157.0), (143.0, 169.0), (168.0, 176.0), # fierce open lower jaw!
+        (218.0, 169.0), (272.0, 156.0), (318.0, 124.0),                 # muscular throat joins hood!
     ]
-    draw_stroke(dch, head_poly + [head_poly[0]], 20.0, 255)
+    lower_head_halo = [(156.0, 96.0), (134.0, 118.0), (139.0, 134.0), (168.0, 136.0),
+                       (184.0, 145.0), (156.0, 157.0), (143.0, 169.0), (168.0, 176.0),
+                       (218.0, 169.0), (272.0, 156.0)]
+    draw_stroke(dch, lower_head_halo, 20.0, 255)
 
     # Solid cobra silhouette: upper hood/belly + rounded ₹ knee coil + straight tapered diagonal tail + head!
     dcs.polygon(tube_poly(upper, nu, upper_widths), fill=255)
     dcs.polygon(tube_poly(lower, nl, lower_widths), fill=255)
     dcs.ellipse([spt(58, 438), spt(130, 508)], fill=255)
-    # Soft sleek outer crest contour along upper flared hood (resembles proud cobra collar!)
     dcs.polygon([spt(x, y) for x, y in head_poly], fill=255)
-    dcs.ellipse([spt(222, 110), spt(308, 198)], fill=255)
+    # Welded smooth neck fillet bridging head straight into flared upper hood curve!
+    dcs.polygon([spt(218, 56), spt(334, 56), spt(356, 116), spt(254, 158)], fill=255)
 
-    # Whisking forked King Cobra tongue in crisp open space LEFT of mouth (y=170..195)
-    t_stem = eval_quad((148.0, 181.0), (108.0, 178.0), (74.0, 180.0), 26)
-    t_up = eval_quad((76.0, 180.0), (58.0, 170.0), (42.0, 162.0), 18)
-    t_dn = eval_quad((76.0, 180.0), (58.0, 191.0), (42.0, 200.0), 18)
+    # Whisking forked King Cobra tongue in crisp open space LEFT of mouth (y=134..166)
+    t_stem = eval_quad((164.0, 146.0), (122.0, 144.0), (88.0, 146.0), 26)
+    t_up = eval_quad((90.0, 146.0), (72.0, 136.0), (56.0, 128.0), 18)
+    t_dn = eval_quad((90.0, 146.0), (72.0, 157.0), (56.0, 166.0), 18)
     draw_stroke(dcs, t_stem, 6.2, 255)
     draw_stroke(dcs, t_up, 4.6, 255)
     draw_stroke(dcs, t_dn, 4.6, 255)
 
     # ── 3) Crisp Madhubani KNOCKOUT details inside cobra_cut (auto-clipped!) ─
     # 3a. Head anatomy: fangs, classic Mithila almond eye, fierce brow, royal headplates!
-    dcc.polygon([spt(139, 169), spt(149, 169), spt(141, 185)], fill=255)
-    dcc.polygon([spt(159, 168), spt(166, 168), spt(162, 179)], fill=255)
-    dcc.polygon([spt(138, 195), spt(146, 192), spt(142, 185)], fill=255)
+    dcc.polygon([spt(157, 134), spt(167, 134), spt(159, 150)], fill=255)
+    dcc.polygon([spt(177, 133), spt(184, 133), spt(180, 144)], fill=255)
+    dcc.polygon([spt(156, 160), spt(164, 157), spt(160, 150)], fill=255)
 
-    eye_t = eval_quad((162.0, 143.0), (182.0, 129.0), (204.0, 141.0), 22)
-    eye_b = list(reversed(eval_quad((162.0, 143.0), (182.0, 155.0), (204.0, 141.0), 22)))
+    eye_t = eval_quad((176.0, 108.0), (198.0, 94.0), (220.0, 106.0), 22)
+    eye_b = list(reversed(eval_quad((176.0, 108.0), (198.0, 120.0), (220.0, 106.0), 22)))
     dcc.polygon([spt(x, y) for x, y in (eye_t + eye_b)], fill=255)
-    draw_dot(dcc, 181.0, 142.0, 7.6, 0)       # dark pupil (zero out white)
-    draw_dot(dcc, 177.5, 139.0, 2.3, 255)     # crisp white life glint
-    draw_stroke(dcc, eval_quad((152, 136), (182, 119), (216, 129), 20), 4.2, 255)  # fierce brow
-    draw_dot(dcc, 132.0, 154.0, 3.0, 255)     # nostril
-    draw_stroke(dcc, eval_quad((172, 121), (206, 117), (240, 127), 18), 3.6, 255)  # crown plate
-    draw_stroke(dcc, eval_quad((214, 136), (232, 156), (222, 192), 18), 3.6, 255)  # cheek jaw curve
-    draw_stroke(dcc, eval_quad((148, 203), (186, 202), (228, 190), 18), 3.2, 255)  # chin band
+    draw_dot(dcc, 197.0, 107.0, 7.6, 0)         # dark pupil (zero out white)
+    draw_dot(dcc, 193.5, 104.0, 2.3, 255)       # crisp white life glint
+    draw_stroke(dcc, eval_quad((166, 101), (198, 84), (232, 94), 20), 4.2, 255)    # fierce brow
+    draw_dot(dcc, 150.0, 119.0, 3.0, 255)       # nostril
+    draw_stroke(dcc, eval_quad((194, 83), (232, 80), (272, 85), 18), 3.6, 255)     # crown plate seam right under arrow!
+    draw_stroke(dcc, eval_quad((234, 103), (252, 123), (242, 156), 18), 3.6, 255)  # cheek jaw curve
+    draw_stroke(dcc, eval_quad((166, 168), (204, 167), (248, 155), 18), 3.2, 255)  # chin band
 
     # 3b. Upper Cobra inner/outer contour border & ventral belly divider
     u_in, u_out, u_div = [], [], []
@@ -450,13 +457,21 @@ def draw_king_cobra_rupee() -> Image.Image:
     cobra_sil_arr = np.array(cobra_sil, dtype=np.int16)
     top_ink = np.maximum(np.array(top_sil, dtype=np.int16) - np.array(top_cut, dtype=np.int16), 0)
 
+    # Clip cobra silhouette strictly below the flat top edge of the top arrow (y >= 39)
+    # so zero rounded hood hump ever pokes above the razor-flat shirorekha bar!
+    yy_w, xx_w = np.ogrid[:H * SS, :W * SS]
+    cobra_sil_arr = np.where(yy_w >= int(39 * SS), cobra_sil_arr, 0)
+
     # Punch white halo through middle arrow only (where cobra crosses in front)
     comp = np.where(halo_arr > 127, 0, mid_ink)
     # Paint cobra over its silhouette (replacing whatever was behind it cleanly!)
     comp = np.where(cobra_sil_arr > 127, cobra_ink, comp)
-    # Re-stamp top arrow cleanly straight across top
+    # Paint top arrow cleanly along the top shirorekha, fusing solidly into the cobra's
+    # crown/neck with zero stray white bottom-rail slit across the weld!
     top_sil_arr = np.array(top_sil, dtype=np.int16)
     comp = np.where(top_sil_arr > 127, top_ink, comp)
+    in_weld = (yy_w >= int(66 * SS)) & (yy_w <= int(76 * SS)) & (xx_w >= int(204 * SS)) & (xx_w <= int(358 * SS))
+    comp = np.where(in_weld & (top_sil_arr > 127) & (cobra_sil_arr > 127), 255, comp)
 
     # Map ink alpha [0..255] between BG (238) and BLK (44)
     a = comp.astype(np.float32) / 255.0

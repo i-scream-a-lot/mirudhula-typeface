@@ -1,4 +1,4 @@
-"""Build self-contained dist/specimen.html for Mirudhula v0.420:
+"""Build self-contained dist/specimen.html for Mirudhula v0.421:
   - Trimukha Asura-Oni brand logo (transparent PNG inline) + inline favicon
   - Sharp SVG Vector Mode (default ON) across all 60 glyphs (26 base + 10 alt + 8 lig + 16 punct)
   - Side-by-side Web Font (WOFF2) toggle
@@ -105,7 +105,7 @@ html = f"""<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mirudhula v0.420 — Sharp SVG &amp; Font Studio</title>
+  <title>Mirudhula v0.421 — Sharp SVG &amp; Font Studio</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,{fav_b64}">
   <style>
     @font-face {{
@@ -277,7 +277,7 @@ html = f"""<!doctype html>
     <header class="hero">
       <img class="brand-logo" src="data:image/png;base64,{logo_b64}" alt="Mirudhula Trimukha Asura-Oni emblem">
       <div>
-        <h1>Mirudhula (v0.420) — Sharp SVG Vector Studio</h1>
+        <h1>Mirudhula (v0.421) — Sharp SVG Vector Studio</h1>
         <p class="sub"><strong>Mirudhula</strong> is a Madhubani-style display typeface inspired by a mid-18th century (1750s) classical Indian royal court, enriched with <strong>Mauryan</strong> and <strong>Bengali</strong> punctuation. <strong>60 custom glyphs</strong>: 26 base letters, 10 alternates, 8 double-letter ligatures, and 16 punctuation/symbol marks. Click any card below to append it, or export crisp <strong>SVG / High-Res PNG</strong>.</p>
       </div>
     </header>
@@ -572,4 +572,4 @@ html = f"""<!doctype html>
 
 out = DIST / "specimen.html"
 out.write_text(html, encoding="utf-8")
-print(f"Wrote Mirudhula v0.420 studio -> {out} ({out.stat().st_size:,} bytes)")
+print(f"Wrote Mirudhula v0.421 studio -> {out} ({out.stat().st_size:,} bytes)")
