@@ -27,6 +27,7 @@ jobs:
           mkdir -p _site
           cp dist/specimen.html _site/index.html
           cp dist/*.otf dist/*.ttf dist/*.woff2 dist/*.png _site/
+          cp brand/mirudhula_logo_transparent.png brand/mirudhula_favicon_64.png _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

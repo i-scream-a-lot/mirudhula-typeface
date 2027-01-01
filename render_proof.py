@@ -103,9 +103,20 @@ def main():
         x += int(f_lig.getlength(ch)) + 68
     img4.save(DIST / "proof_alternates_ligatures.png")
 
+    # 5. Punctuation & Symbol proof
+    img5 = Image.new("RGB", (1920, 1080), bg)
+    d5 = ImageDraw.Draw(img5)
+    f_p = ImageFont.truetype(str(REG_OTF), 155)
+    d5.text((70, 35), "MIRUDHULA v0.400 — MAURYAN & BENGALI PUNCTUATION", fill=(110, 102, 92), font=f_lbl)
+    d5.text((70, 80), "MIRUDHULA!", font=ImageFont.truetype(str(ALT_OTF), 175), fill=ink)
+    d5.text((70, 315), "(CHOLA & MAURYA)", font=ImageFont.truetype(str(REG_OTF), 125), fill=ink)
+    d5.text((70, 520), "‘SHAHI’ — “₹” * YES?", font=ImageFont.truetype(str(REG_OTF), 118), fill=ink)
+    d5.text((70, 745), ".  ,  :  ;  '  \"  !  ?  -  —  /  (  )  &  *  ₹", font=ImageFont.truetype(str(REG_OTF), 108), fill=ink)
+    img5.save(DIST / "proof_punctuation.png")
+
     for p in (t_reg_otf, t_reg_ttf, t_alt_otf):
         p.unlink(missing_ok=True)
-    print("All 4 Mirudhula v0.300 proof sheets rendered!")
+    print("All 5 Mirudhula v0.400 proof sheets rendered!")
 
 
 if __name__ == "__main__":

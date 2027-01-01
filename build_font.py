@@ -42,6 +42,28 @@ LIG_PAIRS = [
 ]
 LIG_NAMES = [x[2] for x in LIG_PAIRS]
 
+# 16 core punctuation & symbol glyphs: (glyph_name, unicode_codepoints, target_h, y_bottom, lsb, rsb)
+PUNCT_SPECS = [
+    ("punct_period",    [0x2E],                         190,    0, 30, 30),
+    ("punct_comma",     [0x2C],                         310, -100, 28, 28),
+    ("punct_colon",     [0x3A],                         560,    0, 34, 34),
+    ("punct_semicolon", [0x3B],                         660, -100, 32, 32),
+    ("punct_apos",      [0x27, 0x2018, 0x2019],         280,  520, 24, 24),
+    ("punct_quote",     [0x22, 0x201C, 0x201D],         280,  520, 24, 24),
+    ("punct_excl",      [0x21],                         800,    0, 34, 34),
+    ("punct_quest",     [0x3F],                         800,    0, 28, 28),
+    ("punct_hyphen",    [0x2D],                         105,  345, 28, 28),
+    ("punct_emdash",    [0x2013, 0x2014],               145,  325, 26, 26),
+    ("punct_slash",     [0x2F],                         840,  -20, 20, 20),
+    ("punct_lparen",    [0x28],                         880,  -40, 30, 20),
+    ("punct_rparen",    [0x29],                         880,  -40, 20, 30),
+    ("punct_amp",       [0x26],                         800,    0, 28, 28),
+    ("punct_ast",       [0x2A],                         340,  460, 24, 24),
+    ("punct_rupee",     [0x20B9],                       800,    0, 26, 26),
+]
+PUNCT_NAMES = [x[0] for x in PUNCT_SPECS]
+PUNCT_BY_NAME = {x[0]: x for x in PUNCT_SPECS}
+
 # Subtle optical height tweaks so bodies/baselines align with flat-topped letters
 TARGET_HEIGHT = {
     "M_M": 830,  # feather plumes rise slightly above guard caps
@@ -77,7 +99,7 @@ def load_svg_recording(svg_path: Path):
 
 
 def prepare_all_glyphs():
-    names = BASE_LETTERS + [f"{ch}.alt" for ch in ALT_LETTERS] + LIG_NAMES
+    names = BASE_LETTERS + [f"{ch}.alt" for ch in ALT_LETTERS] + LIG_NAMES + PUNCT_NAMES
     glyphs = {}
     for name in names:
         rec = load_svg_recording(SVG_DIR / f"{name}.svg")
@@ -85,10 +107,14 @@ def prepare_all_glyphs():
         rec.replay(bp)
         x0, y0, x1, y1 = bp.bounds
         raw_h = y1 - y0
-        th = TARGET_HEIGHT.get(name, CAP_HEIGHT)
+        if name in PUNCT_BY_NAME:
+            _, _, th, y_bot, lsb, rsb = PUNCT_BY_NAME[name]
+        else:
+            th = TARGET_HEIGHT.get(name, CAP_HEIGHT)
+            y_bot = 0
+            lsb, rsb = SIDEBEARINGS.get(name, DEFAULT_SB)
         scale = th / raw_h
-        lsb, rsb = SIDEBEARINGS.get(name, DEFAULT_SB)
-        tx = (scale, 0, 0, scale, -x0 * scale + lsb, -y0 * scale)
+        tx = (scale, 0, 0, scale, -x0 * scale + lsb, -y0 * scale + y_bot)
 
         norm_rec = RecordingPen()
         rec.replay(TransformPen(norm_rec, tx))
@@ -145,6 +171,9 @@ def make_cmap():
     for ch in BASE_LETTERS:
         cmap[ord(ch)] = ch
         cmap[ord(ch.lower())] = ch
+    for gname, cps, *_ in PUNCT_SPECS:
+        for cp in cps:
+            cmap[cp] = gname
     return cmap
 
 
@@ -152,13 +181,13 @@ def make_name_table(family, style, ps_name, desc):
     return {
         "familyName": family,
         "styleName": style,
-        "uniqueFontIdentifier": f"0.300;MRDL;{ps_name}",
+        "uniqueFontIdentifier": f"0.400;MRDL;{ps_name}",
         "fullName": f"{family} {style}",
         "psName": ps_name,
-        "version": "Version 0.300",
+        "version": "Version 0.400",
         "designer": "Mirudhula Typeface Project",
         "description": desc,
-        "licenseDescription": "Draft v0.300 — license selection pending before final public release.",
+        "licenseDescription": "Draft v0.400 — license selection pending before final public release.",
     }
 
 
@@ -173,7 +202,7 @@ def remap_for_edition(glyphs, swap_alts=False):
 
 def compile_family(glyphs, family, ps_name, desc, swap_alts=False):
     gmap = remap_for_edition(glyphs, swap_alts=swap_alts)
-    glyph_order = [".notdef", "space"] + BASE_LETTERS + [f"{ch}.alt" for ch in ALT_LETTERS] + LIG_NAMES
+    glyph_order = [".notdef", "space"] + BASE_LETTERS + [f"{ch}.alt" for ch in ALT_LETTERS] + LIG_NAMES + PUNCT_NAMES
     fea = make_fea_text()
 
     # --- TTF ---
@@ -275,7 +304,7 @@ def compile_family(glyphs, family, ps_name, desc, swap_alts=False):
 
 
 def main():
-    print("Normalizing 44 SVG glyphs...")
+    print("Normalizing 60 SVG glyphs (26 base + 10 alt + 8 ligatures + 16 punctuation)...")
     glyphs = prepare_all_glyphs()
 
     compile_family(
