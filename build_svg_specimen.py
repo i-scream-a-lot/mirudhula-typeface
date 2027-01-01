@@ -44,7 +44,7 @@ PUNCT_SPECS = [
     ("punct_lparen",    "(", 880,  -40, 30, 20, "("),
     ("punct_rparen",    ")", 880,  -40, 20, 30, ")"),
     ("punct_amp",       "&", 800,    0, 28, 28, "&"),
-    ("punct_ast",       "*", 340,  460, 24, 24, "*"),
+    ("punct_ast",       "*", 480,  320, 24, 24, "*"),
     ("punct_rupee",     "₹", 800,    0, 26, 26, "₹"),
 ]
 PUNCT_BY_NAME = {p[0]: p for p in PUNCT_SPECS}
@@ -105,7 +105,7 @@ html = f"""<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mirudhula v0.400 — Sharp SVG &amp; Font Studio</title>
+  <title>Mirudhula v0.410 — Sharp SVG &amp; Font Studio</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,{fav_b64}">
   <style>
     @font-face {{
@@ -277,7 +277,7 @@ html = f"""<!doctype html>
     <header class="hero">
       <img class="brand-logo" src="data:image/png;base64,{logo_b64}" alt="Mirudhula Trimukha Asura-Oni emblem">
       <div>
-        <h1>Mirudhula (v0.400) — Sharp SVG Vector Studio</h1>
+        <h1>Mirudhula (v0.410) — Sharp SVG Vector Studio</h1>
         <p class="sub"><strong>Mirudhula</strong> is a Madhubani-style display typeface inspired by a mid-18th century (1750s) classical Indian royal court, enriched with <strong>Mauryan</strong> and <strong>Bengali</strong> punctuation. <strong>60 custom glyphs</strong>: 26 base letters, 10 alternates, 8 double-letter ligatures, and 16 punctuation/symbol marks. Click any card below to append it, or export crisp <strong>SVG / High-Res PNG</strong>.</p>
       </div>
     </header>

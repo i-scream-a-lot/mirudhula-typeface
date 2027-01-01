@@ -58,7 +58,7 @@ PUNCT_SPECS = [
     ("punct_lparen",    [0x28],                         880,  -40, 30, 20),
     ("punct_rparen",    [0x29],                         880,  -40, 20, 30),
     ("punct_amp",       [0x26],                         800,    0, 28, 28),
-    ("punct_ast",       [0x2A],                         340,  460, 24, 24),
+    ("punct_ast",       [0x2A],                         480,  320, 24, 24),
     ("punct_rupee",     [0x20B9],                       800,    0, 26, 26),
 ]
 PUNCT_NAMES = [x[0] for x in PUNCT_SPECS]
@@ -181,13 +181,13 @@ def make_name_table(family, style, ps_name, desc):
     return {
         "familyName": family,
         "styleName": style,
-        "uniqueFontIdentifier": f"0.400;MRDL;{ps_name}",
+        "uniqueFontIdentifier": f"0.410;MRDL;{ps_name}",
         "fullName": f"{family} {style}",
         "psName": ps_name,
-        "version": "Version 0.400",
+        "version": "Version 0.410",
         "designer": "Mirudhula Typeface Project",
         "description": desc,
-        "licenseDescription": "Draft v0.400 — license selection pending before final public release.",
+        "licenseDescription": "Draft v0.410 — license selection pending before final public release.",
     }
 
 
