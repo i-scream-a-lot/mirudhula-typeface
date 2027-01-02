@@ -181,13 +181,13 @@ def make_name_table(family, style, ps_name, desc):
     return {
         "familyName": family,
         "styleName": style,
-        "uniqueFontIdentifier": f"0.421;MRDL;{ps_name}",
+        "uniqueFontIdentifier": f"0.430;MRDL;{ps_name}",
         "fullName": f"{family} {style}",
         "psName": ps_name,
-        "version": "Version 0.421",
+        "version": "Version 0.430",
         "designer": "Mirudhula Typeface Project",
         "description": desc,
-        "licenseDescription": "Draft v0.421 — license selection pending before final public release.",
+        "licenseDescription": "Draft v0.430 — license selection pending before final public release.",
     }
 
 
